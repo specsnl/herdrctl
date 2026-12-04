@@ -18,9 +18,22 @@ brew install specsnl/tap/herdrctl
 
 ## Usage
 
+herdrctl runs from the root of the OpenTofu checkout that holds the herdr stacks, or with `--dir`. It needs
+Docker and the [1Password CLI](https://developer.1password.com/docs/cli/get-started/): tofu, terramate and upctl
+run in the checkout's `tofu` compose service, under `op run` with the checkout's env file.
+
 ```bash
-herdrctl version
+herdrctl up t1 --owner ilyes --ansible-dir ../ansible   # create herdr-t1 and run the herdr playbook
+herdrctl ls                                             # machines of both stacks, with their power state
+herdrctl stop t1                                        # or start; a stopped Cloud Native server bills no CPU or memory
+herdrctl delete t1                                      # keeps a home volume; --purge-home deletes it too
+herdrctl home ls                                        # home volumes, attached and retained
+herdrctl home rm t1                                     # delete a retained home volume
 ```
+
+`HERDR_OWNER`, `HERDRCTL_DIR` and `HERDRCTL_ANSIBLE_DIR` set the defaults of `--owner`, `--dir` and
+`--ansible-dir`. Run `herdrctl <command> --help` for every option, and see [docs/design.md](docs/design.md) for
+how it works.
 
 ## Development
 

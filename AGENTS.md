@@ -85,8 +85,15 @@ Rulesets.
 herdrctl/
 ├── main.go          # cmd.Execute(), the single error print, os.Exit
 └── internal/
-    └── cmd/         # one file per Cobra command: root, version
+    ├── cmd/         # one file per Cobra command
+    ├── herdr/       # names, the config edits, the stack outputs and the tables; runs nothing
+    ├── infra/       # the Runner, the OpenTofu checkout's tools and the Ansible checkout
+    │   └── infratest/   # the fake Runner
+    └── tailscale/   # the Tailscale API client
 ```
+
+**Never run a real `up`, `delete`, `home rm`, `stop` or `start` without asking first:** they change billed
+UpCloud resources. Tests use the fake Runner and `httptest`; `ls` and `home ls` only read.
 
 ## Documentation
 
