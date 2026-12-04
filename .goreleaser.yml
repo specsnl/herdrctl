@@ -1,0 +1,61 @@
+version: 2
+
+builds:
+  - id: herdrctl
+    main: .
+    binary: herdrctl
+    flags:
+      - -trimpath
+      - -tags=netgo
+    ldflags:
+      - -s -w
+      - -X github.com/specsnl/herdrctl/internal/cmd.Version={{ .Version }}
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin]
+    goarch: [amd64, arm64]
+
+archives:
+  - formats: [tar.gz]
+    # No version in the name: a download URL is built from the version and the
+    # architecture alone, and the version is already in the URL's path.
+    name_template: "herdrctl_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.txt"
+
+release:
+  github:
+    owner: specsnl
+    name: herdrctl
+  draft: false
+  prerelease: auto
+
+homebrew_casks:
+  # The release-candidate channel, updated on every tag — prereleases included.
+  # `binaries` is set explicitly because the cask is named herdrctl@rc:
+  # without it the installed binary would inherit the cask name.
+  - &cask
+    name: herdrctl@rc
+    binaries:
+      - herdrctl
+    repository:
+      owner: specsnl
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: "https://github.com/specsnl/herdrctl"
+    description: "Create, delete, start, stop and list herdr machines on UpCloud"
+    directory: Casks
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/herdrctl"]
+          end
+
+  # The stable channel: the same cask under the plain name, skipped whenever the
+  # tag is a prerelease, so `brew install specsnl/tap/herdrctl` never
+  # moves onto an -rc build.
+  - <<: *cask
+    name: herdrctl
+    skip_upload: auto
