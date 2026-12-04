@@ -10,6 +10,7 @@ package cmd
 import (
 	"net/http"
 	"os"
+	"time"
 
 	"github.com/spf13/cobra"
 
@@ -32,6 +33,8 @@ type deps struct {
 	// tailscaleURL is the Tailscale API; empty is the real one.
 	tailscaleURL string
 	httpClient   *http.Client
+	// location is the time zone autostop shows times in; nil is the local one.
+	location *time.Location
 }
 
 // NewRootCmd builds the herdrctl root command, with every subcommand
@@ -104,6 +107,7 @@ A NAME is t1 or herdr-t1; both mean the machine herdr-t1.`,
 		newHomeCmd(o),
 		newPowerCmd(o, "stop", "Stop a herdr machine; a Cloud Native plan then bills no CPU or memory"),
 		newPowerCmd(o, "start", "Start a stopped herdr machine"),
+		newAutostopCmd(o),
 	)
 
 	return cmd

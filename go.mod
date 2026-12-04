@@ -2,7 +2,10 @@ module github.com/specsnl/herdrctl
 
 go 1.27.4
 
-require github.com/spf13/cobra v1.10.2
+require (
+	github.com/specsnl/herdr-autostop v0.1.0
+	github.com/spf13/cobra v1.10.2
+)
 
 require (
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
