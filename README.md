@@ -29,6 +29,7 @@ herdrctl stop t1                                        # or start; a stopped Cl
 herdrctl delete t1                                      # keeps a home volume; --purge-home deletes it too
 herdrctl home ls                                        # home volumes, attached and retained
 herdrctl home rm t1                                     # delete a retained home volume
+herdrctl autostop t1 --idle 2h                          # power off after 2 idle hours; --after 8h, --off, or none to show
 ```
 
 `HERDR_OWNER`, `HERDRCTL_DIR` and `HERDRCTL_ANSIBLE_DIR` set the defaults of `--owner`, `--dir` and
