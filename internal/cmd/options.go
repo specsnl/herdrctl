@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"strings"
+	"time"
 
 	"github.com/spf13/cobra"
 
@@ -41,6 +42,14 @@ func (o *options) runner(cmd *cobra.Command) infra.Runner {
 	}
 
 	return infra.ExecRunner{Stdin: cmd.InOrStdin(), Stdout: cmd.OutOrStdout(), Stderr: cmd.ErrOrStderr()}
+}
+
+func (o *options) location() *time.Location {
+	if o.deps.location != nil {
+		return o.deps.location
+	}
+
+	return time.Local
 }
 
 // checkout is the OpenTofu checkout in --dir, checked before anything runs.

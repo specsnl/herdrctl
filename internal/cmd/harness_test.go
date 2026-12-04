@@ -10,6 +10,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/specsnl/herdrctl/internal/infra"
 	"github.com/specsnl/herdrctl/internal/infra/infratest"
@@ -62,6 +63,9 @@ type harness struct {
 	// applyErr is what an apply returns; vars holds the tfvars file as each apply saw it.
 	applyErr error
 	vars     []string
+
+	// status is what `herdr-autostop status --json` prints over the fake ssh.
+	status string
 
 	mu       sync.Mutex
 	tailnet  *httptest.Server
@@ -134,6 +138,8 @@ func (h *harness) handle(c infratest.Call) ([]byte, error) {
 		h.vars = append(h.vars, string(data))
 
 		return nil, h.applyErr
+	case inner[0] == "ssh" && slices.Contains(inner, "--json"):
+		return []byte(h.status), nil
 	case slices.Contains(inner, "printenv"):
 		return []byte(tailscaleKey + "\n"), nil
 	}
@@ -151,6 +157,7 @@ func (h *harness) run(args ...string) (string, string, error) {
 		getenv:       func(name string) string { return h.env[name] },
 		tailscaleURL: h.tailnet.URL,
 		httpClient:   h.tailnet.Client(),
+		location:     time.UTC,
 	})
 	root.SetOut(&stdout)
 	root.SetErr(&stderr)
@@ -193,6 +200,6 @@ const (
 	readEphemeralServers = "read true " + infra.EphemeralStack
 	readBoth             = "read false " + infra.PersistentStack + " " + infra.EphemeralStack
 	applyCmd             = "terramate run --chdir " + infra.EphemeralStack + " --disable-safeguards=git-out-of-sync -- env "
-	applyCall                = applyCmd + "TF_VAR_hard_delete=false tofu apply -input=true"
-	applyHardCall            = applyCmd + "TF_VAR_hard_delete=true tofu apply -input=true"
+	applyCall            = applyCmd + "TF_VAR_hard_delete=false tofu apply -input=true"
+	applyHardCall        = applyCmd + "TF_VAR_hard_delete=true tofu apply -input=true"
 )
