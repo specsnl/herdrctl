@@ -193,6 +193,6 @@ const (
 	readEphemeralServers = "read true " + infra.EphemeralStack
 	readBoth             = "read false " + infra.PersistentStack + " " + infra.EphemeralStack
 	applyCmd             = "terramate run --chdir " + infra.EphemeralStack + " --disable-safeguards=git-out-of-sync -- env "
-	applyCall                = applyCmd + "TF_VAR_hard_delete=false tofu apply -input=true"
-	applyHardCall            = applyCmd + "TF_VAR_hard_delete=true tofu apply -input=true"
+	applyCall            = applyCmd + "TF_VAR_hard_delete=false tofu apply -input=true"
+	applyHardCall        = applyCmd + "TF_VAR_hard_delete=true tofu apply -input=true"
 )
