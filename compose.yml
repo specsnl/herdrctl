@@ -50,7 +50,7 @@ services:
     profiles: ["build"]
     user: ${FIXUID:-1000}:${FIXGID:-1000}
     # Latest version: https://hub.docker.com/r/goreleaser/goreleaser/tags
-    image: goreleaser/goreleaser:v2.20.4
+    image: goreleaser/goreleaser:v2.20.5
     working_dir: /src
     environment:
       GOCACHE: /cache/go-build
@@ -85,7 +85,7 @@ services:
     profiles: ["lint"]
     user: ${FIXUID:-1000}:${FIXGID:-1000}
     # Latest version: https://hub.docker.com/r/hadolint/hadolint/tags
-    image: hadolint/hadolint:v2.15.1
+    image: hadolint/hadolint:v2.16.1
     working_dir: /src
     volumes:
       - .:/src
