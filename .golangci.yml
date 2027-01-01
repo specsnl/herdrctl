@@ -12,3 +12,6 @@ linters:
       exclude-functions:
         - fmt.Fprint
         - fmt.Fprintln
+formatters:
+  enable:
+    - gofmt
