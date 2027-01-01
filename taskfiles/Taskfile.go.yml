@@ -11,6 +11,13 @@ vars:
 
 tasks:
 
+  fmt:
+    desc: Format Go source files
+    cmds:
+      - task: dc:run:go-builder
+        vars:
+          SUB_CMD: "go fmt ./..."
+
   build:
     desc: Build herdrctl for this machine
     cmds:
